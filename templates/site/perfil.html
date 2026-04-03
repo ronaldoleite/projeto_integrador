@@ -1,0 +1,24 @@
+{% extends 'base/site.html' %}
+{% block title %}Meu perfil{% endblock %}
+{% block content %}
+<section class="secao-formulario">
+    <div class="grade">
+        <div class="col-8">
+            <div class="card-formulario">
+                <div class="cabecalho-card-site">
+                    <h1>Meu perfil</h1>
+                    <a href="{% url 'agendamentos:meus' %}" class="botao botao-secundario">Meus agendamentos</a>
+                </div>
+                {% if paciente.idade %}
+                    <p class="texto-apoio">Idade calculada automaticamente: <strong>{{ paciente.idade }} anos</strong></p>
+                {% endif %}
+                <form method="post" novalidate>
+                    {% csrf_token %}
+                    {{ form.as_p }}
+                    <button type="submit" class="botao botao-primario">Salvar alterações</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

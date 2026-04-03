@@ -1,0 +1,21 @@
+{% extends 'base/site.html' %}
+{% block title %}Cancelar agendamento{% endblock %}
+{% block content %}
+<section class="secao-formulario">
+    <div class="grade">
+        <div class="col-6 col-centralizado">
+            <div class="card-formulario">
+                <h1>Cancelar agendamento</h1>
+                <p>Tem certeza que deseja cancelar a consulta com <strong>{{ agendamento.medico.nome }}</strong> em <strong>{{ agendamento.data_consulta|date:'d/m/Y' }}</strong> às <strong>{{ agendamento.horario_consulta|time:'H:i' }}</strong>?</p>
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="acoes-hero">
+                        <button type="submit" class="botao botao-primario">Confirmar cancelamento</button>
+                        <a href="{% url 'agendamentos:meus' %}" class="botao botao-secundario">Voltar</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends 'base/site.html' %}
+{% block title %}{{ titulo_pagina }}{% endblock %}
+{% block content %}
+<section class="secao-formulario">
+    <div class="grade">
+        <div class="col-8">
+            <div class="card-formulario">
+                <div class="cabecalho-card-site">
+                    <div>
+                        <h1>{{ titulo_pagina }}</h1>
+                        <p class="texto-apoio">Selecione um médico, escolha a data e carregue os horários realmente disponíveis.</p>
+                    </div>
+                    <a href="{% url 'agendamentos:meus' %}" class="botao botao-secundario">Voltar</a>
+                </div>
+                <form method="post" novalidate data-agendamento-form>
+                    {% csrf_token %}
+                    {% if form.non_field_errors %}<div class="alerta alerta-error">{{ form.non_field_errors }}</div>{% endif %}
+                    <div class="grade-formulario">
+                        <div class="campo-formulario">{{ form.especialidade.label_tag }}{{ form.especialidade }}{{ form.especialidade.errors }}</div>
+                        <div class="campo-formulario">{{ form.medico.label_tag }}{{ form.medico }}{{ form.medico.errors }}</div>
+                        <div class="campo-formulario">{{ form.data_consulta.label_tag }}{{ form.data_consulta }}{{ form.data_consulta.errors }}</div>
+                        <div class="campo-formulario">
+                            {{ form.horario_consulta.label_tag }}
+                            {{ form.horario_consulta }}
+                            {{ form.horario_consulta.errors }}
+                            <small class="texto-apoio" data-horario-ajuda>Escolha um médico e uma data para carregar os horários.</small>
+                            <div class="lista-slots" data-slots-wrapper hidden></div>
+                        </div>
+                        <div class="campo-formulario campo-formulario--span">{{ form.observacoes.label_tag }}{{ form.observacoes }}{{ form.observacoes.errors }}</div>
+                    </div>
+                    <button type="submit" class="botao botao-primario">{{ acao }}</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends 'base/site.html' %}
+{% block title %}Cadastro{% endblock %}
+{% block content %}
+<section class="secao-formulario">
+    <div class="grade">
+        <div class="col-7 col-centralizado">
+            <div class="card-formulario">
+                <h1>Criar conta</h1>
+                <form method="post" novalidate>
+                    {% csrf_token %}
+                    {{ form.as_p }}
+                    <button type="submit" class="botao botao-primario largura-total">Cadastrar</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

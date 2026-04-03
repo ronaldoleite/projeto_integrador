@@ -1,0 +1,48 @@
+{% extends 'base/site.html' %}
+{% block title %}VidaPlus | Agendamento médico{% endblock %}
+{% block content %}
+<section class="hero">
+    <div class="grade">
+        <div class="col-7">
+            <span class="selo">Atendimento médico com agendamento online</span>
+            <h1 class="titulo-hero">Agende sua consulta de forma simples, moderna e segura.</h1>
+            <p class="texto-hero">
+                Escolha o médico, veja os horários disponíveis e acompanhe seus agendamentos em um só lugar.
+            </p>
+            <div class="acoes-hero">
+                <a href="{% url 'usuarios:login' %}" class="botao botao-primario">Acessar sistema</a>
+                <a href="{% url 'usuarios:cadastro' %}" class="botao botao-secundario">Criar conta</a>
+            </div>
+        </div>
+        <div class="col-5">
+            <div class="card-destaque">
+                <h2>Benefícios</h2>
+                <ul class="lista-beneficios">
+                    <li>Agendamento online</li>
+                    <li>Edição e cancelamento da consulta</li>
+                    <li>Painel administrativo</li>
+                    <li>Busca automática de endereço por CEP</li>
+                    <li>Acessibilidade com VLibras</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="sessao">
+    <div class="grade">
+        <article class="col-4 card-info">
+            <h3>Escolha o especialista</h3>
+            <p>Selecione a especialidade e encontre o profissional adequado para o seu atendimento.</p>
+        </article>
+        <article class="col-4 card-info">
+            <h3>Visualize horários disponíveis</h3>
+            <p>O sistema exibe apenas horários livres, evitando conflitos de agenda.</p>
+        </article>
+        <article class="col-4 card-info">
+            <h3>Gerencie sua consulta</h3>
+            <p>Você pode acompanhar, editar ou cancelar seus agendamentos com facilidade.</p>
+        </article>
+    </div>
+</section>
+{% endblock %}

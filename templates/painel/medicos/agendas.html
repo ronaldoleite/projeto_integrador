@@ -1,0 +1,32 @@
+{% extends 'base/painel.html' %}
+{% block title %}Agendas do médico{% endblock %}
+{% block content %}
+<div class="cabecalho-lista">
+    <div>
+        <h1>Agendas de {{ medico.nome }}</h1>
+        <p>{{ medico.especialidade.nome }} • CRM {{ medico.crm }}</p>
+    </div>
+    <a href="{% url 'medicos:agenda_criar' medico.id %}" class="botao-acao">Nova agenda</a>
+</div>
+<section class="painel-bloco">
+    <div class="tabela-responsiva">
+        <table class="tabela-painel">
+            <thead><tr><th>Dia</th><th>Início</th><th>Fim</th><th>Intervalo</th><th>Status</th><th>Ações</th></tr></thead>
+            <tbody>
+                {% for item in agendas %}
+                    <tr>
+                        <td>{{ item.get_dia_semana_display }}</td>
+                        <td>{{ item.hora_inicio|time:'H:i' }}</td>
+                        <td>{{ item.hora_fim|time:'H:i' }}</td>
+                        <td>{{ item.intervalo_minutos }} min</td>
+                        <td>{% if item.ativo %}Ativa{% else %}Inativa{% endif %}</td>
+                        <td><a href="{% url 'medicos:agenda_editar' item.id %}" class="link-acao">Editar</a></td>
+                    </tr>
+                {% empty %}
+                    <tr><td colspan="6">Nenhuma agenda cadastrada.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

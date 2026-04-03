@@ -1,0 +1,70 @@
+{% extends 'base/painel.html' %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<header class="topo-pagina">
+    <h1>Dashboard administrativo</h1>
+    <p>Visão geral do sistema de agendamento médico.</p>
+</header>
+
+<section class="grade-cartoes">
+    <article class="cartao-resumo"><span class="rotulo-cartao">Médicos</span><strong>{{ total_medicos }}</strong></article>
+    <article class="cartao-resumo"><span class="rotulo-cartao">Especialidades</span><strong>{{ total_especialidades }}</strong></article>
+    <article class="cartao-resumo"><span class="rotulo-cartao">Pacientes</span><strong>{{ total_pacientes }}</strong></article>
+    <article class="cartao-resumo"><span class="rotulo-cartao">Usuários</span><strong>{{ total_usuarios }}</strong></article>
+    <article class="cartao-resumo"><span class="rotulo-cartao">Agendamentos ativos</span><strong>{{ total_agendamentos_ativos }}</strong></article>
+    <article class="cartao-resumo"><span class="rotulo-cartao">Consultas hoje</span><strong>{{ total_agendamentos_hoje }}</strong></article>
+</section>
+
+<section class="grade-dupla">
+    <div class="painel-bloco">
+        <div class="cabecalho-lista">
+            <h2>Resumo do dia</h2>
+        </div>
+        <div class="lista-metricas">
+            <div class="item-metrica"><span>Confirmados hoje</span><strong>{{ total_confirmados_hoje }}</strong></div>
+            <div class="item-metrica"><span>Agendamentos hoje</span><strong>{{ total_agendamentos_hoje }}</strong></div>
+            <div class="item-metrica"><span>Agendamentos ativos</span><strong>{{ total_agendamentos_ativos }}</strong></div>
+        </div>
+    </div>
+    <div class="painel-bloco">
+        <div class="cabecalho-lista">
+            <h2>Especialidades mais procuradas</h2>
+        </div>
+        <div class="lista-popularidade">
+            {% for item in especialidades_populares %}
+                <div class="item-popularidade"><span>{{ item.nome }}</span><strong>{{ item.total }}</strong></div>
+            {% empty %}
+                <p>Nenhuma especialidade com agendamentos ainda.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="painel-bloco">
+    <div class="cabecalho-lista">
+        <h2>Agendamentos recentes</h2>
+        <a href="{% url 'agendamentos:admin_lista' %}" class="botao-acao">Ver todos</a>
+    </div>
+    <div class="tabela-responsiva">
+        <table class="tabela-painel">
+            <thead>
+                <tr><th>Paciente</th><th>Médico</th><th>Especialidade</th><th>Data</th><th>Horário</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+                {% for item in agendamentos_recentes %}
+                    <tr>
+                        <td>{{ item.paciente.nome_completo }}</td>
+                        <td>{{ item.medico.nome }}</td>
+                        <td>{{ item.especialidade.nome }}</td>
+                        <td>{{ item.data_consulta|date:'d/m/Y' }}</td>
+                        <td>{{ item.horario_consulta|time:'H:i' }}</td>
+                        <td><span class="badge badge-{{ item.status }}">{{ item.get_status_display }}</span></td>
+                    </tr>
+                {% empty %}
+                    <tr><td colspan="6">Nenhum agendamento encontrado.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

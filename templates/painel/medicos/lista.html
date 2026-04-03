@@ -1,0 +1,45 @@
+{% extends 'base/painel.html' %}
+{% block title %}Médicos{% endblock %}
+{% block content %}
+<div class="cabecalho-lista">
+    <div>
+        <h1>Médicos</h1>
+        <p>Gerencie o cadastro de profissionais e suas agendas.</p>
+    </div>
+    <a href="{% url 'medicos:criar' %}" class="botao-acao">Novo médico</a>
+</div>
+<section class="painel-bloco">
+    <form method="get" class="form-busca-painel filtros-inline">
+        <input type="text" name="q" value="{{ busca }}" placeholder="Buscar por nome, CRM ou especialidade">
+        <select name="status">
+            <option value="">Todos os status</option>
+            <option value="ativo" {% if status_filtro == 'ativo' %}selected{% endif %}>Ativos</option>
+            <option value="inativo" {% if status_filtro == 'inativo' %}selected{% endif %}>Inativos</option>
+        </select>
+        <button type="submit" class="botao-acao">Buscar</button>
+    </form>
+    <div class="tabela-responsiva">
+        <table class="tabela-painel">
+            <thead><tr><th>Nome</th><th>CRM</th><th>Especialidade</th><th>Status</th><th>Ações</th></tr></thead>
+            <tbody>
+                {% for medico in medicos %}
+                <tr>
+                    <td>{{ medico.nome }}</td>
+                    <td>{{ medico.crm }}</td>
+                    <td>{{ medico.especialidade.nome }}</td>
+                    <td>{% if medico.ativo %}Ativo{% else %}Inativo{% endif %}</td>
+                    <td class="acoes-linha">
+                        <a href="{% url 'medicos:editar' medico.id %}" class="link-acao">Editar</a>
+                        <a href="{% url 'medicos:agenda_lista' medico.id %}" class="link-acao">Agendas</a>
+                        <form method="post" action="{% url 'medicos:toggle_status' medico.id %}">{% csrf_token %}<button type="submit" class="link-acao botao-link">{% if medico.ativo %}Inativar{% else %}Ativar{% endif %}</button></form>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="5">Nenhum médico encontrado.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% include 'componentes/paginacao.html' %}
+</section>
+{% endblock %}

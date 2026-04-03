@@ -1,0 +1,47 @@
+{% extends 'base/painel.html' %}
+{% block title %}Especialidades{% endblock %}
+{% block content %}
+<div class="cabecalho-lista">
+    <div>
+        <h1>Especialidades médicas</h1>
+        <p>Cadastre e acompanhe as especialidades disponíveis na clínica.</p>
+    </div>
+    <a href="{% url 'especialidades:criar' %}" class="botao-acao">Nova especialidade</a>
+</div>
+
+<section class="painel-bloco">
+    <form method="get" class="form-busca-painel filtros-inline">
+        <input type="text" name="q" value="{{ busca }}" placeholder="Buscar por nome ou descrição">
+        <select name="status">
+            <option value="">Todos os status</option>
+            <option value="ativo" {% if status_filtro == 'ativo' %}selected{% endif %}>Ativas</option>
+            <option value="inativo" {% if status_filtro == 'inativo' %}selected{% endif %}>Inativas</option>
+        </select>
+        <button type="submit" class="botao-acao">Buscar</button>
+    </form>
+    <div class="tabela-responsiva">
+        <table class="tabela-painel">
+            <thead><tr><th>Nome</th><th>Descrição</th><th>Status</th><th>Ações</th></tr></thead>
+            <tbody>
+                {% for item in especialidades %}
+                    <tr>
+                        <td>{{ item.nome }}</td>
+                        <td>{{ item.descricao|default:'-' }}</td>
+                        <td>{% if item.ativo %}Ativa{% else %}Inativa{% endif %}</td>
+                        <td class="acoes-linha">
+                            <a href="{% url 'especialidades:editar' item.id %}" class="link-acao">Editar</a>
+                            <form method="post" action="{% url 'especialidades:toggle_status' item.id %}">
+                                {% csrf_token %}
+                                <button type="submit" class="link-acao botao-link">{% if item.ativo %}Inativar{% else %}Ativar{% endif %}</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr><td colspan="4">Nenhuma especialidade encontrada.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% include 'componentes/paginacao.html' %}
+</section>
+{% endblock %}

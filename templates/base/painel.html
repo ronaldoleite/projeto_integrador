@@ -1,0 +1,40 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Painel Administrativo{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/painel.css' %}">
+</head>
+<body class="painel-body">
+    <aside class="barra-lateral" id="barraLateral" aria-label="Menu lateral">
+        <div class="barra-topo">
+            <button id="alternarMenu" class="botao-menu" aria-label="Expandir ou recolher menu" aria-expanded="true">☰</button>
+            <span class="marca-painel">VidaPlus</span>
+        </div>
+
+        <nav class="menu-lateral">
+            <a href="{% url 'dashboard:home' %}" class="item-menu"><span class="icone-menu">🏠</span><span class="texto-menu">Dashboard</span></a>
+            <a href="{% url 'especialidades:lista' %}" class="item-menu"><span class="icone-menu">🩺</span><span class="texto-menu">Especialidades</span></a>
+            <a href="{% url 'medicos:lista' %}" class="item-menu"><span class="icone-menu">👨‍⚕️</span><span class="texto-menu">Médicos</span></a>
+            <a href="{% url 'agendamentos:admin_lista' %}" class="item-menu"><span class="icone-menu">📅</span><span class="texto-menu">Agendamentos</span></a>
+            <a href="{% url 'usuarios:lista' %}" class="item-menu"><span class="icone-menu">👥</span><span class="texto-menu">Usuários</span></a>
+            <a href="{% url 'site:home' %}" class="item-menu"><span class="icone-menu">🌐</span><span class="texto-menu">Ver site</span></a>
+        </nav>
+    </aside>
+
+    <section class="conteudo-painel">
+        {% if messages %}
+            <div class="mensagens">
+                {% for message in messages %}
+                    <div class="alerta alerta-{{ message.tags }}">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+        {% block content %}{% endblock %}
+    </section>
+
+    <script src="{% static 'js/painel.js' %}"></script>
+</body>
+</html>

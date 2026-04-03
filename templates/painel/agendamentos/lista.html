@@ -1,0 +1,62 @@
+{% extends 'base/painel.html' %}
+{% block title %}Agendamentos{% endblock %}
+{% block content %}
+<div class="cabecalho-lista">
+    <div>
+        <h1>Agendamentos</h1>
+        <p>Visualize e acompanhe os agendamentos da clínica.</p>
+    </div>
+</div>
+<section class="painel-bloco">
+    <form method="get" class="filtros-avancados-painel">
+        <input type="text" name="q" value="{{ busca }}" placeholder="Buscar por paciente, médico ou especialidade">
+        <select name="status">
+            <option value="">Todos os status</option>
+            <option value="agendado" {% if status_filtro == 'agendado' %}selected{% endif %}>Agendado</option>
+            <option value="confirmado" {% if status_filtro == 'confirmado' %}selected{% endif %}>Confirmado</option>
+            <option value="cancelado" {% if status_filtro == 'cancelado' %}selected{% endif %}>Cancelado</option>
+            <option value="realizado" {% if status_filtro == 'realizado' %}selected{% endif %}>Realizado</option>
+            <option value="faltou" {% if status_filtro == 'faltou' %}selected{% endif %}>Faltou</option>
+        </select>
+        <select name="medico">
+            <option value="">Todos os médicos</option>
+            {% for medico in medicos %}
+                <option value="{{ medico.id }}" {% if medico_filtro == medico.id|stringformat:'s' %}selected{% endif %}>{{ medico.nome }}</option>
+            {% endfor %}
+        </select>
+        <select name="especialidade">
+            <option value="">Todas as especialidades</option>
+            {% for especialidade in especialidades %}
+                <option value="{{ especialidade.id }}" {% if especialidade_filtro == especialidade.id|stringformat:'s' %}selected{% endif %}>{{ especialidade.nome }}</option>
+            {% endfor %}
+        </select>
+        <input type="date" name="data_inicial" value="{{ data_inicial }}" aria-label="Data inicial">
+        <input type="date" name="data_final" value="{{ data_final }}" aria-label="Data final">
+        <div class="acoes-filtro">
+            <button type="submit" class="botao-acao">Filtrar</button>
+            <a href="{% url 'agendamentos:admin_lista' %}" class="link-acao">Limpar</a>
+        </div>
+    </form>
+    <div class="tabela-responsiva">
+        <table class="tabela-painel">
+            <thead><tr><th>Paciente</th><th>Médico</th><th>Especialidade</th><th>Data</th><th>Horário</th><th>Status</th><th>Ações</th></tr></thead>
+            <tbody>
+                {% for agendamento in agendamentos %}
+                <tr>
+                    <td>{{ agendamento.paciente.usuario.nome_completo|default:agendamento.paciente.usuario.email }}</td>
+                    <td>{{ agendamento.medico.nome }}</td>
+                    <td>{{ agendamento.especialidade.nome }}</td>
+                    <td>{{ agendamento.data_consulta|date:'d/m/Y' }}</td>
+                    <td>{{ agendamento.horario_consulta|time:'H:i' }}</td>
+                    <td><span class="badge badge-{{ agendamento.status }}">{{ agendamento.get_status_display }}</span></td>
+                    <td><a href="{% url 'agendamentos:admin_editar' agendamento.id %}" class="link-acao">Editar</a></td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="7">Nenhum agendamento encontrado.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% include 'componentes/paginacao.html' %}
+</section>
+{% endblock %}

@@ -1,0 +1,64 @@
+{% extends 'base/site.html' %}
+{% block title %}Meus agendamentos{% endblock %}
+{% block content %}
+<section class="hero-interna">
+    <div class="grade">
+        <div class="col-12">
+            <div class="bloco-site">
+                <div class="cabecalho-lista">
+                    <div>
+                        <h1>Meus agendamentos</h1>
+                        <p>Acompanhe, edite ou cancele suas consultas.</p>
+                    </div>
+                    <a href="{% url 'agendamentos:criar' %}" class="botao botao-primario">Novo agendamento</a>
+                </div>
+                <form method="get" class="filtros-avancados-site">
+                    <select name="status">
+                        <option value="">Todos os status</option>
+                        <option value="agendado" {% if status_filtro == 'agendado' %}selected{% endif %}>Agendado</option>
+                        <option value="confirmado" {% if status_filtro == 'confirmado' %}selected{% endif %}>Confirmado</option>
+                        <option value="cancelado" {% if status_filtro == 'cancelado' %}selected{% endif %}>Cancelado</option>
+                        <option value="realizado" {% if status_filtro == 'realizado' %}selected{% endif %}>Realizado</option>
+                        <option value="faltou" {% if status_filtro == 'faltou' %}selected{% endif %}>Faltou</option>
+                    </select>
+                    <select name="medico">
+                        <option value="">Todos os médicos</option>
+                        {% for medico in medicos %}
+                            <option value="{{ medico.id }}" {% if medico_filtro == medico.id|stringformat:'s' %}selected{% endif %}>{{ medico.nome }}</option>
+                        {% endfor %}
+                    </select>
+                    <input type="date" name="data_inicial" value="{{ data_inicial }}" aria-label="Data inicial">
+                    <input type="date" name="data_final" value="{{ data_final }}" aria-label="Data final">
+                    <div class="acoes-filtro">
+                        <button type="submit" class="botao botao-secundario">Filtrar</button>
+                        <a href="{% url 'agendamentos:meus' %}" class="botao botao-secundario">Limpar</a>
+                    </div>
+                </form>
+                <div class="tabela-responsiva">
+                    <table class="tabela-painel">
+                        <thead><tr><th>Médico</th><th>Especialidade</th><th>Data</th><th>Horário</th><th>Status</th><th>Ações</th></tr></thead>
+                        <tbody>
+                            {% for agendamento in agendamentos %}
+                            <tr>
+                                <td>{{ agendamento.medico.nome }}</td>
+                                <td>{{ agendamento.especialidade.nome }}</td>
+                                <td>{{ agendamento.data_consulta|date:'d/m/Y' }}</td>
+                                <td>{{ agendamento.horario_consulta|time:'H:i' }}</td>
+                                <td><span class="status-consulta status-{{ agendamento.status }}">{{ agendamento.get_status_display }}</span></td>
+                                <td class="acoes-linha">
+                                    <a href="{% url 'agendamentos:editar' agendamento.id %}" class="link-acao">Editar</a>
+                                    {% if agendamento.status != 'cancelado' %}<a href="{% url 'agendamentos:cancelar' agendamento.id %}" class="link-acao">Cancelar</a>{% endif %}
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr><td colspan="6">Você ainda não possui agendamentos.</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% include 'componentes/paginacao.html' %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

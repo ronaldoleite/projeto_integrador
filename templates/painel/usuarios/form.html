@@ -1,0 +1,15 @@
+{% extends 'base/painel.html' %}
+{% block title %}{{ titulo_pagina }}{% endblock %}
+{% block content %}
+<div class="cabecalho-lista">
+    <div><h1>{{ titulo_pagina }}</h1></div>
+    <a href="{% url 'usuarios:lista' %}" class="link-acao">Voltar</a>
+</div>
+<section class="painel-bloco largura-formulario-painel">
+    <form method="post" class="formulario-painel">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="botao-acao">{{ acao }}</button>
+    </form>
+</section>
+{% endblock %}
