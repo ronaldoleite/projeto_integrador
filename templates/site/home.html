@@ -1,48 +1,60 @@
 {% extends 'base/site.html' %}
 {% block title %}VidaPlus | Agendamento médico{% endblock %}
+
 {% block content %}
-<section class="hero">
-    <div class="grade">
-        <div class="col-7">
-            <span class="selo">Atendimento médico com agendamento online</span>
-            <h1 class="titulo-hero">Agende sua consulta de forma simples, moderna e segura.</h1>
-            <p class="texto-hero">
-                Escolha o médico, veja os horários disponíveis e acompanhe seus agendamentos em um só lugar.
-            </p>
-            <div class="acoes-hero">
-                <a href="{% url 'usuarios:login' %}" class="botao botao-primario">Acessar sistema</a>
-                <a href="{% url 'usuarios:cadastro' %}" class="botao botao-secundario">Criar conta</a>
-            </div>
+
+<section class="hero-full">
+    <div class="hero-overlay"></div>
+
+    <div class="container hero-content">
+
+        <span class="hero-badge">
+            Plataforma inteligente de agendamento médico
+        </span>
+
+        <h1 class="hero-title">
+            Sua saúde organizada<br>
+            com apenas alguns cliques
+        </h1>
+
+        <p class="hero-subtitle">
+            Agende consultas, encontre especialistas e gerencie tudo online
+            com rapidez, segurança e praticidade.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="{% url 'usuarios:login' %}" class="btn-primary">
+                Acessar sistema
+            </a>
+
+            <a href="{% url 'usuarios:cadastro' %}" class="btn-secondary">
+                Criar conta grátis
+            </a>
         </div>
-        <div class="col-5">
-            <div class="card-destaque">
-                <h2>Benefícios</h2>
-                <ul class="lista-beneficios">
-                    <li>Agendamento online</li>
-                    <li>Edição e cancelamento da consulta</li>
-                    <li>Painel administrativo</li>
-                    <li>Busca automática de endereço por CEP</li>
-                    <li>Acessibilidade com VLibras</li>
-                </ul>
-            </div>
-        </div>
+
     </div>
 </section>
 
-<section class="sessao">
-    <div class="grade">
-        <article class="col-4 card-info">
-            <h3>Escolha o especialista</h3>
-            <p>Selecione a especialidade e encontre o profissional adequado para o seu atendimento.</p>
+
+<section class="sessao-home">
+    <div class="container grade">
+
+        <article class="col-4 card-home">
+            <h3>Agendamento simples</h3>
+            <p>Marque consultas em poucos segundos com interface intuitiva.</p>
         </article>
-        <article class="col-4 card-info">
-            <h3>Visualize horários disponíveis</h3>
-            <p>O sistema exibe apenas horários livres, evitando conflitos de agenda.</p>
+
+        <article class="col-4 card-home">
+            <h3>Horários em tempo real</h3>
+            <p>Veja apenas horários disponíveis, sem conflitos.</p>
         </article>
-        <article class="col-4 card-info">
-            <h3>Gerencie sua consulta</h3>
-            <p>Você pode acompanhar, editar ou cancelar seus agendamentos com facilidade.</p>
+
+        <article class="col-4 card-home">
+            <h3>Gestão completa</h3>
+            <p>Edite, acompanhe ou cancele consultas facilmente.</p>
         </article>
+
     </div>
 </section>
+
 {% endblock %}

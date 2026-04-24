@@ -1,19 +1,23 @@
 {% extends 'base/site.html' %}
 {% block title %}Entrar{% endblock %}
 {% block content %}
-<section class="secao-formulario">
-    <div class="grade">
-        <div class="col-6 col-centralizado">
-            <div class="card-formulario">
-                <h1>Entrar</h1>
-                <form method="post" novalidate>
-                    {% csrf_token %}
-                    {{ form.as_p }}
-                    <button type="submit" class="botao botao-primario largura-total">Entrar</button>
-                </form>
-                <p class="texto-apoio">Ainda não tem cadastro? <a href="{% url 'usuarios:cadastro' %}">Criar conta</a></p>
+<div class="container">
+    <section class="secao-formulario">
+
+        <div class="grade">
+            <div class="col-4 col-centralizado">
+                <div class="card-formulario">
+                    <h1>Entrar</h1>
+                    <form method="post" novalidate>
+                        {% csrf_token %}
+                        {{ form.as_p }}
+                        <button type="submit" class="botao botao-primario largura-total">Entrar</button>
+                    </form>
+                    <p class="texto-apoio">Ainda não tem cadastro? <a href="{% url 'usuarios:cadastro' %}">Criar
+                            conta</a></p>
+                </div>
             </div>
         </div>
-    </div>
-</section>
+    </section>
+</div>
 {% endblock %}
